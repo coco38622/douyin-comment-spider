@@ -1,5 +1,7 @@
 """抖音评论爬虫 - 入口文件"""
 
+import sys
+
 from spider import DouyinSpider, ReviewItem
 from storage import MongoStorage
 from config import Config, DEFAULT_CONFIG
@@ -67,4 +69,15 @@ def run(config: Config = DEFAULT_CONFIG):
 
 
 if __name__ == '__main__':
-    run()
+    if len(sys.argv) < 2:
+        print('用法: python main.py <集合名>')
+        print('示例: python main.py 商品A评论')
+        sys.exit(1)
+
+    collection = sys.argv[1]
+    config = Config(
+        mongo=DEFAULT_CONFIG.mongo,
+        spider=DEFAULT_CONFIG.spider,
+        collection_name=collection,
+    )
+    run(config)

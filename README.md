@@ -1,4 +1,4 @@
-# 抖音评论爬虫
+# 抖音商品评论爬虫
 
 通过 Chrome DevTools Protocol (CDP) 连接浏览器，自动滚动加载抖音视频评论并存入 MongoDB。
 
